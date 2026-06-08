@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slovenský romantizmus – Poznámky</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Raleway:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #141624;
+    --surface2: #1a1e32;
+    --border: #2a2e4a;
+    --gold: #c9a84c;
+    --gold-light: #e8cc7a;
+    --gold-dim: #7a6530;
+    --text: #ddd8cc;
+    --text-dim: #9994888;
+    --text-muted: #7a7670;
+    --accent-blue: #4a6fa5;
+    --accent-red: #a54a4a;
+    --accent-green: #4a7a5a;
+    --tag-bg: #1e2438;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 60px 0 50px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 50px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto 0;
+  }
+
+  .header-eyebrow {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-sub {
+    margin-top: 14px;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* ── NAV ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 24px 28px;
+    margin-bottom: 50px;
+  }
+
+  .toc-title {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .toc ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 20px;
+    counter-reset: toc;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    font-size: 14px;
+  }
+
+  .toc li::before {
+    content: counter(toc) ". ";
+    color: var(--gold-dim);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+  }
+
+  .toc a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--gold-light); }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-bottom: 60px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--gold-dim);
+    min-width: 30px;
+  }
+
+  .section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: -0.3px;
+  }
+
+  .section h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin: 20px 0 8px;
+  }
+
+  p { margin-bottom: 10px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px 26px;
+    margin: 14px 0;
+  }
+
+  .card.gold {
+    border-left: 3px solid var(--gold);
+    background: linear-gradient(135deg, #1a1e2e 0%, #141624 100%);
+  }
+
+  .card.blue { border-left: 3px solid var(--accent-blue); }
+  .card.green { border-left: 3px solid var(--accent-green); }
+  .card.red { border-left: 3px solid var(--accent-red); }
+
+  /* ── POET CARDS ── */
+  .poet-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .poet-grid { grid-template-columns: 1fr; }
+    .toc ol { grid-template-columns: 1fr; }
+    .header h1 { font-size: 2.2rem; }
+  }
+
+  .poet-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .poet-card:hover {
+    border-color: var(--gold-dim);
+    transform: translateY(-2px);
+  }
+
+  .poet-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 2px;
+  }
+
+  .poet-years {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .poet-tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--gold-dim);
+    font-family: 'Raleway', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .poet-works {
+    font-size: 14.5px;
+    color: var(--text);
+  }
+
+  .poet-works strong {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ── DETAIL CARD ── */
+  .detail-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 18px 0;
+  }
+
+  .detail-header {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .detail-header:hover .detail-toggle { color: var(--gold); }
+
+  .detail-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .detail-subtitle {
+    font-size: 12px;
+    font-family: 'Raleway', sans-serif;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .detail-toggle {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: transform 0.3s, color 0.2s;
+  }
+
+  .detail-body {
+    padding: 18px 22px;
+    font-size: 15.5px;
+  }
+
+  .detail-body.hidden { display: none; }
+
+  .detail-toggle.open { transform: rotate(180deg); color: var(--gold); }
+
+  /* ── LISTS ── */
+  ul.styled, ol.styled {
+    margin: 10px 0 10px 0;
+    padding-left: 0;
+    list-style: none;
+  }
+
+  ul.styled li {
+    padding: 5px 0 5px 22px;
+    position: relative;
+    font-size: 15.5px;
+    color: var(--text);
+  }
+
+  ul.styled li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+    font-size: 8px;
+    top: 10px;
+  }
+
+  ol.styled {
+    counter-reset: ol-counter;
+  }
+
+  ol.styled li {
+    counter-increment: ol-counter;
+    padding: 5px 0 5px 28px;
+    position: relative;
+    font-size: 15.5px;
+  }
+
+  ol.styled li::before {
+    content: counter(ol-counter) ".";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+    font-family: 'Raleway', sans-serif;
+  }
+
+  /* ── QUOTE / POEM ── */
+  .poem-block {
+    border-left: 2px solid var(--gold-dim);
+    background: #0f1120;
+    padding: 18px 22px;
+    margin: 16px 0;
+    font-style: italic;
+    font-size: 16px;
+    color: #c8c2b4;
+    border-radius: 0 4px 4px 0;
+    line-height: 1.9;
+  }
+
+  .poem-source {
+    display: block;
+    margin-top: 10px;
+    font-style: normal;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: linear-gradient(135deg, #1a1a0a, #1a160a);
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 14px 0;
+  }
+
+  .highlight-label {
+    font-family: 'Raleway', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 28px;
+    margin: 14px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold-dim), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 16px;
+    font-size: 15px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -24px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 2px solid var(--bg);
+  }
+
+  .timeline-year {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 13px;
+    margin-right: 8px;
+  }
+
+  /* ── TABLE ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 14.5px;
+  }
+
+  th {
+    background: var(--surface2);
+    color: var(--gold-light);
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #1e2238;
+    vertical-align: top;
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface); }
+
+  strong { color: var(--gold-light); font-weight: 600; }
+  em { font-style: italic; color: #cdc8ba; }
+  mark {
+    background: linear-gradient(90deg, transparent, #c9a84c22, transparent);
+    color: var(--gold-light);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  /* ── SEPARATOR ── */
+  .sep {
+    text-align: center;
+    color: var(--gold-dim);
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin: 40px 0;
+    opacity: 0.5;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 30px 0;
+    font-family: 'Raleway', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    text-transform: uppercase;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; color: black; font-size: 12px; }
+    .detail-body.hidden { display: block !important; }
+    .toc { page-break-inside: avoid; }
+    .section { page-break-inside: avoid; }
+  }
+
+  /* scroll-based reveal */
+  .section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-eyebrow">Slovenský jazyk a literatúra · 1. ročník SŠ</div>
+    <h1><em>Slovenský</em> romantizmus</h1>
+    <div class="header-sub">Komplexné poznámky na učenie · všetky dôležité informácie</div>
+  </div>
+
+  <!-- TOC -->
+  <div class="toc">
+    <div class="toc-title">Obsah</div>
+    <ol>
+      <li><a href="#kontext">Historický kontext</a></li>
+      <li><a href="#charakteristika">Znaky romantizmu</a></li>
+      <li><a href="#sturova-generacia">Štúrovci</a></li>
+      <li><a href="#kodifikacia">Kodifikácia slovenčiny</a></li>
+      <li><a href="#kollar">Ján Kollár</a></li>
+      <li><a href="#sladkovic">Andrej Sládkovič</a></li>
+      <li><a href="#chalupka">Samo Chalupka</a></li>
+      <li><a href="#kral">Janko Kráľ</a></li>
+      <li><a href="#botto">Ján Botto</a></li>
+      <li><a href="#kalinčiak">Ján Kalinčiak</a></li>
+      <li><a href="#formy">Literárne formy</a></li>
+      <li><a href="#porovnanie">Prehľadová tabuľka</a></li>
+    </ol>
+  </div>
+
+  <!-- 1. HISTORICKÝ KONTEXT -->
+  <div class="section" id="kontext">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Historický a kultúrny kontext</h2>
+    </div>
+
+    <p>Slovenský romantizmus sa rozvíjal v <strong>prvej polovici 19. storočia</strong> (cca 1830–1863) ako súčasť celoeurópskeho literárneho a kultúrneho hnutia. Jeho vzniku predchádzalo európske <strong>národné obrodenie</strong> – snaha utláčaných národov o zachovanie jazyka, kultúry a dosiahnutie politickej slobody.</p>
+
+    <div class="card gold">
+      <div class="highlight-label">Kľúčový kontext</div>
+      <p>Slovensko bolo v tom čase <strong>súčasťou Rakúsko-Uhorska</strong> (Habsburská ríša). Maďari sa usilovali pomaďarčiť ostatné národy. Slováci čelili <strong>jazykovej a národnej diskriminácii</strong> – slovenčina nebola uznaná ako úradný jazyk. Táto situácia podnietila národné obrodenie.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">1780–1820</span>
+        <strong>Bernolákovci</strong> – prvý pokus o kodifikáciu slovenčiny (Anton Bernolák, základ: záp. slovenčina)
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">1830–40</span>
+        Formovanie štúrovskej generácie, romantizmus prichádza z Európy
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">1843</span>
+        <strong>Kodifikácia slovenčiny</strong> Ľudovítom Štúrom – základ: stredoslovenské nárečie
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">1848–49</span>
+        Revolučné roky v Európe, Slováci bojujú za národné práva
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">1863</span>
+        Zánik Matice slovenskej, koniec romantizmu, prechod k realizmu
+      </div>
+    </div>
+
+    <div class="card blue">
+      <h3>Európsky romantizmus – odkiaľ prišiel?</h3>
+      <p>Romantizmus vznikol koncom 18. storočia v <strong>Nemecku a Anglicku</strong> ako reakcia na osvietenský racionalizmus. Kľúčoví európski romantici: Byron (Anglicko), Heine (Nemecko), Puškin (Rusko), Mickiewicz (Poľsko). Ich diela inšpirovali slovenských romantikov – najmä <strong>byronský hrdina</strong> a téma slobody.</p>
+    </div>
+  </div>
+
+  <!-- 2. ZNAKY ROMANTIZMU -->
+  <div class="section" id="charakteristika">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Charakteristické znaky romantizmu</h2>
+    </div>
+
+    <p>Romantizmus je literárne, umelecké a kultúrne hnutie, ktoré <mark>stavia cit nad rozum</mark>. Na rozdiel od osvietenstva, ktoré oslavovalo vedu a logiku, romantizmus sa obracia k emóciám, slobode a prírode.</p>
+
+    <div class="poet-grid">
+      <div class="card blue">
+        <h3>Témy a motívy</h3>
+        <ul class="styled">
+          <li><strong>Láska</strong> – ideálna, neopätovaná, tragická</li>
+          <li><strong>Vlasť a národ</strong> – vlastenectvo, sloboda</li>
+          <li><strong>Príroda</strong> – zrkadlo duše hrdinu</li>
+          <li><strong>Sloboda</strong> – vzdor voči útlaku</li>
+          <li><strong>Ľud</strong> – idealizácia prostého ľudu</li>
+          <li><strong>Minulosť</strong> – hrdinská história národa</li>
+          <li><strong>Smrť a túžba</strong> – melanchólia, smútok</li>
+          <li><strong>Zbojníctvo</strong> – symbol vzdoru (Jánošík)</li>
+        </ul>
+      </div>
+      <div class="card green">
+        <h3>Umelecké prostriedky</h3>
+        <ul class="styled">
+          <li><strong>Kontrast</strong> – svetlo/tma, láska/smrť</li>
+          <li><strong>Personifikácia</strong> – príroda má city</li>
+          <li><strong>Hyperbola</strong> – zveličenie citov</li>
+          <li><strong>Metafora, prirovnanie</strong></li>
+          <li><strong>Ľudová slovesnosť</strong> – inšpirácia</li>
+          <li><strong>Symbol</strong> – napr. ruža = láska, more = sloboda</li>
+          <li><strong>Epiteton</strong> – básnický prívlastok</li>
+          <li><strong>Apostrofa</strong> – oslovenie neprítomného</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card gold">
+      <h3>Romantický hrdina</h3>
+      <p>Typický pre romantizmus je <strong>výnimočný jednotlivec</strong> (byronský hrdina) – stojí sám proti svetu, spoločnosť ho nepochopila, búri sa voči nespravodlivosti. Býva:</p>
+      <ul class="styled">
+        <li>osamotený, nepochopený</li>
+        <li>nespokojný so spoločnosťou</li>
+        <li>bojovník za slobodu a spravodlivosť</li>
+        <li>niekedy démoniziovaný (je vzor, ale aj hrozba)</li>
+      </ul>
+      <p style="margin-top:10px;">V <em>slovenskom</em> romantizme to bol najmä typ <strong>zbojníka</strong> (Jánošík) alebo vlastenec trpiaci pre národ.</p>
+    </div>
+  </div>
+
+  <!-- 3. ŠTÚROVCI -->
+  <div class="section" id="sturova-generacia">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Štúrovci – generácia slovenského romantizmu</h2>
+    </div>
+
+    <p><strong>Štúrovci</strong> sú literárna a kultúrna generácia, ktorá sa formovala v 30.–40. rokoch 19. storočia okolo osobnosti <strong>Ľudovíta Štúra</strong>. Tvorila jadro slovenského romantizmu.</p>
+
+    <div class="card gold">
+      <div class="highlight-label">Ľudovít Štúr (1815–1856)</div>
+      <p>Vedúca osobnosť celej generácie. Nebol len básnik – bol <strong>politik, novinár, lingvista a pedagóg</strong>. Pôsobil na evanjelickom lýceu v Bratislave, kde okolo seba združoval mladých slovenských intelektuálov. Jeho hlavné zásluhy:</p>
+      <ul class="styled">
+        <li>Kodifikoval slovenský jazyk (1843)</li>
+        <li>Vydával <em>Slovenské národné noviny</em></li>
+        <li>Bojoval za slovenské národné práva v uhorskom parlamente</li>
+        <li>Napísal <em>Nárečie slovenské alebo potreba písania v tomto nárečí</em></li>
+      </ul>
+    </div>
+
+    <p>Okolo Štúra sa zoskupili básnici: <strong>Andrej Sládkovič, Janko Kráľ, Samo Chalupka, Ján Botto, Ján Kalinčiak</strong> a ďalší. Títo autori písali <em>v novej slovenčine</em>, ktorú Štúr kodifikoval, a tematicky sa venovali <strong>vlasti, slobode, ľudu a láske</strong>.</p>
+
+    <div class="card blue">
+      <h3>Spoločné znaky štúrovskej poézie</h3>
+      <ul class="styled">
+        <li>Písaná v <strong>štúrovskej slovenčine</strong></li>
+        <li>Inšpirácia <strong>ľudovou slovesnosťou</strong> (ľudové piesne, balady)</li>
+        <li>Téma <strong>národnej slobody</strong> a vlastenectva</li>
+        <li>Romantický hrdina – zbojník, vojak, vlastenec</li>
+        <li>Silné emócie, dramatické výjavy</li>
+        <li>Lyrickoepické skladby ako dominantný žáner</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 4. KODIFIKÁCIA -->
+  <div class="section" id="kodifikacia">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Kodifikácia slovenského jazyka</h2>
+    </div>
+
+    <p>Jednou z najdôležitejších udalostí v dejinách Slovenska vôbec je <strong>kodifikácia slovenčiny</strong> v roku 1843. Do tejto doby písali slovenské vzdelané vrstvy v latinčine, nemčine, češtine, alebo v bernolákovčine.</p>
+
+    <div class="highlight">
+      <div class="highlight-label">Rok 1843 – kedy a kde</div>
+      <p>V júni 1843 sa stretli v <strong>Hlbokom</strong> (dnešné záp. Slovensko) traja muži: <strong>Ľudovít Štúr, Michal Miloslav Hurban a Michal Miloslav Hodža</strong>. Dohodli sa na novom jednotnom slovenskom jazyku.</p>
+    </div>
+
+    <div class="card gold">
+      <h3>Základy novej slovenčiny</h3>
+      <ul class="styled">
+        <li>Základom je <strong>stredoslovenské nárečie</strong> (okolie Zvolena, Banskej Bystrice)</li>
+        <li>Používa <strong>y/ý</strong> a <strong>i/í</strong> (fonetický pravopis)</li>
+        <li>Štúr publikoval dielo <em>Nárečia slovenského alebo potreba písania v tomto nárečí</em> (1846)</li>
+        <li>Neskôr (1852) Hodža a Hatala upravili normu – vznikla <strong>hodžovsko-hatalská reforma</strong></li>
+      </ul>
+    </div>
+
+    <p>Kodifikácia slovenčiny mala obrovský <strong>kultúrny a politický význam</strong> – Slováci mali konečne vlastný spisovný jazyk, ktorý ich spájal naprieč nárečiami.</p>
+  </div>
+
+  <!-- 5. JÁN KOLLÁR -->
+  <div class="section" id="kollar">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Ján Kollár</h2>
+    </div>
+
+    <div class="card gold">
+      <div class="highlight-label">Základné info</div>
+      <p><strong>Ján Kollár (1793–1852)</strong> – básnik, buditeľ, evanjelický kňaz. Zaraďujeme ho do <strong>predromantizmu</strong> (niekedy do počiatkov romantizmu). Písal prevažne <em>v češtine</em> (nie ešte v štúrovskej slovenčine). Bol Slovák, ale podporoval myšlienku <strong>slovanskej vzájomnosti</strong> – zjednoty všetkých Slovanov.</p>
+    </div>
+
+    <h3>Slovanská vzájomnosť</h3>
+    <p>Kollár veril, že Slovania sú jeden veľký národ, ktorý sa musí zjednotiť, aby prežil. Túto myšlienku nazval <strong>„slovanská vzájomnosť"</strong>. Štyri slovanské kmene podľa neho: Rusi, Poliaci, Čechoslováci, Juhoslovania.</p>
+
+    <div class="detail-section">
+      <div class="detail-header" onclick="toggleDetail(this)">
+        <div>
+          <div class="detail-title">Slávy dcera (1824 / rozšírené 1832)</div>
+          <div class="detail-subtitle">Zbierka sonetov – hlavné dielo</div>
+        </div>
+        <div class="detail-toggle">▼</div>
+      </div>
+      <div class="detail-body">
+        <ul class="styled">
+          <li>Zbierka <strong>615 sonetov</strong> (14-veršových básní)</li>
+          <li>Rozdelená do 5 spevov: Předzpěv, Sála, Labe, Dunaj, Léthe, Acheron</li>
+          <li>Lyrický subjekt cestuje po slovanských krajinách a smúti nad osudom Slovanov</li>
+          <li><strong>Míla</strong> = ideálna milovaná žena, symbolizuje aj vlasť a slobodu</li>
+          <li>Témy: láska, vlastenectvo, slovanstvo, smúť nad minulosťou</li>
+          <li>Inšpirácia: skutočná láska Kollára k Frederike Schmidtovej (Míne)</li>
+        </ul>
+        <div class="poem-block">
+          „Čítaj, zkuš, snad z Vaší duše<br>
+          vyjde slzza neb vzdych nějaký<br>
+          za vlasť, za Slavjanstvo drahé..."
+          <span class="poem-source">— Ján Kollár, Slávy dcera</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <h3>Čo treba vedieť o Kollárovi</h3>
+      <ul class="styled">
+        <li>Predromantizmus / začiatok romantizmu</li>
+        <li>Píše v <em>češtine</em>, nie v štúrovskej slovenčine</li>
+        <li>Hlavná myšlienka: <strong>slovanská vzájomnosť</strong></li>
+        <li>Hlavné dielo: <strong>Slávy dcera</strong> (sonety)</li>
+        <li>Symbol: Míla = žena + vlasť</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 6. ANDREJ SLÁDKOVIČ -->
+  <div class="section" id="sladkovic">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Andrej Sládkovič</h2>
+    </div>
+
+    <div class="card gold">
+      <div class="highlight-label">Základné info</div>
+      <p><strong>Andrej Sládkovič (1820–1872)</strong> – vlastným menom <em>Andrej Braxatoris</em>. Pseudonym „Sládkovič" je odvodený od slova <em>sladký</em>. Evanjelický kňaz, básnik. Je považovaný za <strong>najlyrickejšieho</strong> zo štúrovcov – majster ľúbostnej lyriky.</p>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-header" onclick="toggleDetail(this)">
+        <div>
+          <div class="detail-title">Marina (1846)</div>
+          <div class="detail-subtitle">Najdlhšia ľúbostná báseň v slovenskej literatúre</div>
+        </div>
+        <div class="detail-toggle">▼</div>
+      </div>
+      <div class="detail-body">
+        <ul class="styled">
+          <li>Lyrickoepická skladba, <strong>291 strof</strong> (trojveršové strofy)</li>
+          <li>Považovaná za najdlhšiu ľúbostnú báseň v slovenskej literatúre</li>
+          <li>Inšpirovaná skutočnou láskou k Márii Pišlovej (Marina)</li>
+          <li>Otec Mariny nesúhlasil s ich vzťahom (Sládkovič bol chudobný)</li>
+          <li>Téma: <strong>láska k žene a spojenie s láskou k vlasti</strong></li>
+          <li>„Marina" = symbol krásy, ideálu, Slovenska</li>
+          <li>Lyrický subjekt oslavuje krásu Mariny aj krásu Slovenska</li>
+        </ul>
+        <div class="poem-block">
+          „Ja v srdci svojom nosím teba,<br>
+          ty si mi krásou Slovenska,<br>
+          ty si mi zábleskmi z neba..."
+          <span class="poem-source">— Andrej Sládkovič, Marina</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-header" onclick="toggleDetail(this)">
+        <div>
+          <div class="detail-title">Detvan (1853)</div>
+          <div class="detail-subtitle">Lyrickoepická skladba – oslava slobodného ľudu</div>
+        </div>
+        <div class="detail-toggle">▼</div>
+      </div>
+      <div class="detail-body">
+        <ul class="styled">
+          <li>Lyrickoepická skladba v 5 spevoch</li>
+          <li>Hrdina: <strong>Martin Hudcovic</strong> – mladý pastier z Detvy (Podpoľania)</li>
+          <li>Témy: <strong>sloboda, láska, vlasť, ľudový charakter</strong></li>
+          <li>Martin sa bráni verbovania do cisárskej armády</li>
+          <li>Symbolizuje slobodného slovenského človeka, nepokoriteľného ľudovým duchom</li>
+          <li>Oslava detvianskeho ľudu ako symbolu slovenského národa</li>
+          <li>Dielo je oslavou <strong>ľudovej kultúry, prírody a slobody</strong></li>
+        </ul>
+        <p style="margin-top:12px;font-style:italic;color:var(--text-muted);">Spevy: I. Martin, II. Slatinský jarmok, III. Oružie, IV. Mor ho!, V. Svadba</p>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <h3>Čo treba vedieť o Sládkovičovi</h3>
+      <ul class="styled">
+        <li>Najlyrickejší romantik, majster ľúbostnej lyriky</li>
+        <li><strong>Marina</strong> = najdlhšia ľúbostná báseň (láska + vlasť)</li>
+        <li><strong>Detvan</strong> = oslava slobodného ľudového hrdinu</li>
+        <li>Hrdina: Martin Hudcovic (pastier z Detvy)</li>
+        <li>Vlastné meno: Andrej Braxatoris</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 7. SAMO CHALUPKA -->
+  <div class="section" id="chalupka">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Samo Chalupka</h2>
+    </div>
+
+    <div class="card gold">
+      <div class="highlight-label">Základné info</div>
+      <p><strong>Samo Chalupka (1812–1883)</strong> – najstarší z básnickej päťice štúrovcov, evanjelický kňaz. Špecializoval sa na <strong>hrdinsko-vlasteneckú epiku</strong> – básne o boji za slobodu, hrdinskom vzdore a slovenských dejinách.</p>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-header" onclick="toggleDetail(this)">
+        <div>
+          <div class="detail-title">Mor ho! (1864)</div>
+          <div class="detail-subtitle">Vrcholná vlastenecká báseň slovenského romantizmu</div>
+        </div>
+        <div class="detail-toggle">▼</div>
+      </div>
+      <div class="detail-body">
+        <ul class="styled">
+          <li>Epická báseň, považovaná za <strong>vrchol vlasteneckej epiky</strong></li>
+          <li>Dej: Slovenská (slovanská) výprava čelí rímskemu vojsku</li>
+          <li>Rímsky cisár požaduje poddanstvo – Slovania odmietajú</li>
+          <li><strong>„Mor ho!"</strong> = „Zabíjaj ho!" – bojový pokrik slovenských bojovníkov</li>
+          <li>Hrdina: mladý Slovač (anonymný bojovník) symbolizuje celý národ</li>
+          <li>Témy: <strong>hrdosť, sloboda, vzdor, smrť za vlasť</strong></li>
+          <li>Aj keď bojovníci zahynú – ich slobodný duch je nesmrteľný</li>
+          <li>Silná alegorická rovina: Rimania = Habsburgovci, Slovania = Slováci</li>
+        </ul>
+        <div class="poem-block">
+          „Mor ho! a nič viac;<br>
+          len mor toho obra –<br>
+          slobodní sme boli,<br>
+          slobodnými zostaneme!"
+          <span class="poem-source">— Samo Chalupka, Mor ho!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <h3>Ďalšie diela Sama Chalupku</h3>
+      <ul class="styled">
+        <li><em>Boj pri Jelšave</em> – o tureckých vpádoch</li>
+        <li><em>Likavský väzeň</em> – zbojnícka tematika</li>
+        <li><em>Turčín Poničan</em> – o zajatom chlapcovi Turkmi</li>
+        <li><em>Kráľoholská</em> – oda na slovenské hory</li>
+      </ul>
+    </div>
+
+    <div class="card gold">
+      <h3>Čo treba vedieť o Chalupkovi</h3>
+      <ul class="styled">
+        <li>Najstarší štúrovec</li>
+        <li>Hrdinsko-vlastenecká epika</li>
+        <li>Hlavné dielo: <strong>Mor ho!</strong> – vzdor voči útlaku</li>
+        <li>Téma: sloboda, hrdosť, boj a smrť za vlasť</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 8. JANKO KRÁĽ -->
+  <div class="section" id="kral">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2>Janko Kráľ</h2>
+    </div>
+
+    <div class="card gold">
+      <div class="highlight-label">Základné info</div>
+      <p><strong>Janko Kráľ (1822–1876)</strong> – považovaný za <mark>najromantickejšieho</mark> slovenského básnika. Nazývaný aj „buričský romantik". Jeho poézia je búrlivá, vzdorovitá, démonická. Bol to reálne rebelijný človek – bol uväznený počas revolúcie 1848.</p>
+    </div>
+
+    <h3>Buričský romantizmus Janka Kráľa</h3>
+    <p>Na rozdiel od Sládkovičovej jemnej lyriky je Kráľova poézia <strong>búrlivá a tmavá</strong>. Využíva:</p>
+    <ul class="styled">
+      <li><strong>Démonické motívy</strong> – duchovia, peklo, temnota</li>
+      <li><strong>Voľný verš</strong> – nerýmuje sa, nepravidelný rytmus (nezvyčajné pre dobu!)</li>
+      <li><strong>Zbojnícku tematiku</strong> – Jánošík ako symbol vzdoru</li>
+      <li><strong>Balady</strong> – temné príbehy s tragickým koncom</li>
+    </ul>
+
+    <div class="detail-section">
+      <div class="detail-header" onclick="toggleDetail(this)">
+        <div>
+          <div class="detail-title">Zakliata panna vo Váhu a divný Janko</div>
+          <div class="detail-subtitle">Romantická balada</div>
+        </div>
+        <div class="detail-toggle">▼</div>
+      </div>
+      <div class="detail-body">
+        <ul class="styled">
+          <li>Lyrickoepická balada s prvkami folklóru</li>
+          <li>Hrdina <strong>Janko</strong> – nepochopený, osamelý, divný (= romantický hrdina)</li>
+          <li>Stará sa o zakliatu pannu vo Váhu</li>
+          <li>Témy: osamelosť, nepochopenie, démonickosť, ľudová mágia</li>
+          <li>Inšpirácia: ľudové povesti, balady, démonické prvky</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-header" onclick="toggleDetail(this)">
+        <div>
+          <div class="detail-title">Ďalšie dôležité diela</div>
+          <div class="detail-subtitle">Prehľad tvorby</div>
+        </div>
+        <div class="detail-toggle">▼</div>
+      </div>
+      <div class="detail-body">
+        <ul class="styled">
+          <li><strong>Skaka</strong> (Diabolská) – vzdor, vzbura, démonické prvky</li>
+          <li><strong>Zverbovaný</strong> – balada o násilnom verbovaní do armády</li>
+          <li><strong>Jarná pieseň</strong> – jeden z mála optimistickejších textov</li>
+          <li><strong>Výlomky z Jánoška</strong> – fragment o Jánošíkovi</li>
+          <li><strong>Duma bratislavská</strong> – politická lyrika, vzdor</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <h3>Čo treba vedieť o Jankovi Kráľovi</h3>
+      <ul class="styled">
+        <li>Najromantickejší, buričský, démonický</li>
+        <li>Voľný verš – neobvyklý pre dobu</li>
+        <li>Zbojnícka tematika (Jánošík)</li>
+        <li>Balady – temné, dramatické</li>
+        <li>Hrdina: osamelý, nepochopený buric</li>
+        <li>Uväznený v revolúcii 1848</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 9. JÁN BOTTO -->
+  <div class="section" id="botto">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2>Ján Botto</h2>
+    </div>
+
+    <div class="card gold">
+      <div class="highlight-label">Základné info</div>
+      <p><strong>Ján Botto (1829–1881)</strong> – básnik, vrcholný predstaviteľ slovenského romantizmu. Tvoril v duchu štúrovskej tradície, ale jeho vrcholné dielo Smrť Jánošíkova je považované za <mark>jednu z najvýznamnejších básní celej slovenskej literatúry</mark>.</p>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-header" onclick="toggleDetail(this)">
+        <div>
+          <div class="detail-title">Smrť Jánošíkova (1862)</div>
+          <div class="detail-subtitle">Vrchol slovenského literárneho romantizmu</div>
+        </div>
+        <div class="detail-toggle">▼</div>
+      </div>
+      <div class="detail-body">
+        <ul class="styled">
+          <li>Lyrickoepická skladba v <strong>9 spevoch</strong></li>
+          <li>Hrdina: <strong>Juraj Jánošík</strong> – historická postava zbojníka (popraveného 1713)</li>
+          <li>Dej: Jánošík je chytený, súdený a popravený – ale nestráca dôstojnosť</li>
+          <li><strong>Jánošík = symbol slobody</strong> slovenského ľudu</li>
+          <li>Témy: sloboda, spravodlivosť, vzdor, smrť, nesmrteľnosť ideálov</li>
+          <li>Fantastické výjavy – víly, príroda smúti za Jánošíkom</li>
+          <li>Záver: Jánošík zomiera, ale <strong>duch slobody žije ďalej</strong></li>
+          <li>Použitie: ľudové motivy, balladická forma, symbolika</li>
+        </ul>
+        <div class="poem-block">
+          „Kde si, svobodo, kde si, ty naša?<br>
+          V srdciach kmeňov slovenských žiješ,<br>
+          kým bije v nich slovenská krv..."
+          <span class="poem-source">— Ján Botto, Smrť Jánošíkova</span>
+        </div>
+        <p style="margin-top:12px;">Spevy: <em>I. Šuhajov sen, II. Lapenie, III. Väzenie, IV. Súd, V. Tábor, VI. Posledná noc, VII. Na šibenici, VIII. Veniec, IX. Dobytie hradu</em></p>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <h3>Čo treba vedieť o Bottovi</h3>
+      <ul class="styled">
+        <li>Vrcholný reprezentant romantizmu</li>
+        <li>Smrť Jánošíkova = jedno z najvýznamnejších diel slov. literatúry</li>
+        <li>Jánošík = symbol slobody (nie len zbojník)</li>
+        <li>9 spevov, lyrickoepická forma</li>
+        <li>Aj po smrti hrdinu – sloboda žije</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10. JÁN KALINČIAK -->
+  <div class="section" id="kalinčiak">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2>Ján Kalinčiak</h2>
+    </div>
+
+    <div class="card gold">
+      <div class="highlight-label">Základné info</div>
+      <p><strong>Ján Kalinčiak (1822–1871)</strong> – hlavný predstaviteľ <strong>romantickej prózy</strong>. Kým ostatní štúrovci písali prevažne poéziu, Kalinčiak sa venoval próze. Písal poviedky a novely.</p>
+    </div>
+
+    <div class="detail-section">
+      <div class="detail-header" onclick="toggleDetail(this)">
+        <div>
+          <div class="detail-title">Reštaurácia (1860)</div>
+          <div class="detail-subtitle">Satirická novela – vrcholné prozaické dielo</div>
+        </div>
+        <div class="detail-toggle">▼</div>
+      </div>
+      <div class="detail-body">
+        <ul class="styled">
+          <li>Satirická novela – <strong>kritizuje politický a spoločenský život</strong></li>
+          <li>„Reštaurácia" = voľby do žúpnych úradov v Uhorsku</li>
+          <li>Dej: dve šľachtické rodiny (Bešeňovci a Levickí) súperia počas volieb</li>
+          <li>Prvky humoru, irónie, satiry</li>
+          <li>Kritika korupcie, úplatkárstva, šľacheckej spupnosti</li>
+          <li>Milostná línia: Aduška a Karol</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <h3>Ďalšie diela</h3>
+      <ul class="styled">
+        <li><em>Mládenec slovenský</em> – romantická poviedka</li>
+        <li><em>Bozkovci</em> – historická poviedka</li>
+        <li><em>Orava</em> – o živote na Orave</li>
+      </ul>
+    </div>
+
+    <div class="card gold">
+      <h3>Čo treba vedieť o Kalinčiakovi</h3>
+      <ul class="styled">
+        <li>Hlavný prozaik romantizmu</li>
+        <li>Poviedky a novely, nie poézia</li>
+        <li>Reštaurácia = satirická kritika politiky a korupcie</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 11. LITERÁRNE FORMY -->
+  <div class="section" id="formy">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2>Literárne formy a žánre</h2>
+    </div>
+
+    <div class="poet-grid">
+      <div class="card blue">
+        <h3>Lyrickoepická skladba</h3>
+        <p>Dominantný žáner romantizmu. Spája:</p>
+        <ul class="styled">
+          <li><strong>Lyrika</strong> – city, opisy prírody, vnútorný svet</li>
+          <li><strong>Epika</strong> – dej, hrdina, príbeh</li>
+        </ul>
+        <p style="margin-top:8px;">Príklady: Marina, Detvan, Smrť Jánošíkova, Mor ho!</p>
+      </div>
+      <div class="card green">
+        <h3>Balada</h3>
+        <p>Epická báseň s:</p>
+        <ul class="styled">
+          <li>Tragickým koncom</li>
+          <li>Dramatickým dejom</li>
+          <li>Prvkami fantastiky, ľudovej mágie</li>
+          <li>Silnou emocionálnou atmosférou</li>
+        </ul>
+        <p style="margin-top:8px;">Príklady: Zakliata panna, Zverbovaný (Kráľ)</p>
+      </div>
+      <div class="card red">
+        <h3>Sonet</h3>
+        <p>14-veršová báseň:</p>
+        <ul class="styled">
+          <li>2 štvorveršové strofy + 2 trojveršové strofy</li>
+          <li>Pevná rýmová schéma</li>
+          <li>Príklad: Slávy dcera (Kollár)</li>
+        </ul>
+      </div>
+      <div class="card gold">
+        <h3>Romantická próza</h3>
+        <ul class="styled">
+          <li><strong>Poviedka</strong> – kratší epický útvar</li>
+          <li><strong>Novela</strong> – dlhšia, s výraznou zápletkou</li>
+          <li>Príklady: Kalinčiak – Reštaurácia</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card gold" style="margin-top:20px;">
+      <h3>Lyrika, epika, dráma – pripomienka</h3>
+      <table>
+        <thead>
+          <tr><th>Druh</th><th>Čo je</th><th>Príklady</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Lyrika</strong></td><td>Vyjadrenie citov, nálad, bez deja</td><td>Ľúbostné básne, vlastenecká lyrika</td></tr>
+          <tr><td><strong>Epika</strong></td><td>Príbeh, dej, postavy</td><td>Epos, poviedka, balada</td></tr>
+          <tr><td><strong>Dráma</strong></td><td>Určená pre divadlo, dialóg</td><td>V romantizme menej zastúpená</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 12. PREHĽADOVÁ TABUĽKA -->
+  <div class="section" id="porovnanie">
+    <div class="section-header">
+      <span class="section-num">12</span>
+      <h2>Prehľadová tabuľka – všetci autori</h2>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Autor</th>
+          <th>Roky</th>
+          <th>Hlavné dielo</th>
+          <th>Typ / Témy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ján Kollár</strong></td>
+          <td>1793–1852</td>
+          <td><em>Slávy dcera</em></td>
+          <td>Predromantizmus, sonety, slovanská vzájomnosť, láska + vlasť, písal v češtine</td>
+        </tr>
+        <tr>
+          <td><strong>Andrej Sládkovič</strong></td>
+          <td>1820–1872</td>
+          <td><em>Marina, Detvan</em></td>
+          <td>Lyrika, láska + vlasť, sloboda, najdlhšia ľúbostná báseň</td>
+        </tr>
+        <tr>
+          <td><strong>Samo Chalupka</strong></td>
+          <td>1812–1883</td>
+          <td><em>Mor ho!</em></td>
+          <td>Hrdinsko-vlastenecká epika, vzdor, sloboda, boj za vlasť</td>
+        </tr>
+        <tr>
+          <td><strong>Janko Kráľ</strong></td>
+          <td>1822–1876</td>
+          <td><em>Zakliata panna..., Zverbovaný</em></td>
+          <td>Buričský romantizmus, balady, démonickosť, voľný verš, zbojníctvo</td>
+        </tr>
+        <tr>
+          <td><strong>Ján Botto</strong></td>
+          <td>1829–1881</td>
+          <td><em>Smrť Jánošíkova</em></td>
+          <td>Vrchol romantizmu, Jánošík ako symbol slobody, 9 spevov</td>
+        </tr>
+        <tr>
+          <td><strong>Ján Kalinčiak</strong></td>
+          <td>1822–1871</td>
+          <td><em>Reštaurácia</em></td>
+          <td>Romantická próza, satira, politická kritika, poviedky/novely</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sep">· · · · ·</div>
+
+    <div class="highlight">
+      <div class="highlight-label">Rýchly prehľad – najdôležitejšie fakty</div>
+      <ul class="styled">
+        <li>Slovenský romantizmus: <strong>cca 1830–1863</strong></li>
+        <li>Kodifikácia slovenčiny: <strong>1843</strong> – Štúr, Hurban, Hodža; základ stredoslovenčina</li>
+        <li>Najdlhšia ľúbostná báseň: <strong>Marina</strong> (Sládkovič)</li>
+        <li>Najromantickejší básnik: <strong>Janko Kráľ</strong> (buričský)</li>
+        <li>Symbol slobody: <strong>Jánošík</strong> (Botto – Smrť Jánošíkova)</li>
+        <li>Vzdor voči útlaku: <strong>Mor ho!</strong> (Chalupka)</li>
+        <li>Slovanská vzájomnosť: <strong>Ján Kollár</strong></li>
+        <li>Romantická próza: <strong>Ján Kalinčiak</strong> (Reštaurácia)</li>
+        <li>Dominantný žáner: <strong>lyrickoepická skladba</strong></li>
+        <li>Romantický hrdina: <strong>výnimočný jedinec</strong> – osamelý, vzdorovitý, bojovník</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>Slovenský romantizmus · Poznámky na učenie · 1. ročník SŠ</footer>
+
+</div>
+
+<script>
+  // Toggle detail sections
+  function toggleDetail(header) {
+    const body = header.nextElementSibling;
+    const toggle = header.querySelector('.detail-toggle');
+    body.classList.toggle('hidden');
+    toggle.classList.toggle('open');
+  }
+
+  // Initialize: close all details
+  document.querySelectorAll('.detail-body').forEach(b => b.classList.add('hidden'));
+
+  // Intersection Observer for scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+  // Smooth scroll for TOC links
+  document.querySelectorAll('.toc a').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+</body>
+</html>
